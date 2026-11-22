@@ -11,26 +11,20 @@ const props = defineProps<{
 <template>
 
 <h3>Images</h3>
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Image ID</th>
-            <th>Created</th>
-            <th>OS</th>
-            <th>Architecture</th>
-            <th>Comment</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr v-for="image in images">
-            <td> {{ image.Id }}</td>
-            <td>{{ image.Created }}</td>
-            <td>{{  image.Os }}</td>
-            <td>{{  image.Architecture }}</td>
-            <td>{{  image.Comment }}</td>
-        </tr>
-    </tbody>
-</table>
+
+        <div v-for="image in images">
+            <ul class="list-group list-group">
+                <li class="list-group-item"> <b>ID</b>: {{ image.Id }}</li>
+                <li class="list-group-item"> <b>Created</b>: {{ image.Created }}</li>
+                <li class="list-group-item"> <b>OS</b>: {{  image.Os }}</li>
+                <li class="list-group-item">  <b>Architecture</b>: {{  image.Architecture }}</li>
+                <li class="list-group-item"><b>Comment</b>: {{  image.Comment }}</li>
+            </ul>
+            <br />
+            <hr />
+            <br />
+        </div>
+
 
 </template>
 
