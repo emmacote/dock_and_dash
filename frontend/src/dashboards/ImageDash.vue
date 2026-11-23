@@ -19,6 +19,22 @@ const props = defineProps<{
                 <li class="list-group-item"> <b>OS</b>: {{  image.Os }}</li>
                 <li class="list-group-item">  <b>Architecture</b>: {{  image.Architecture }}</li>
                 <li class="list-group-item"><b>Comment</b>: {{  image.Comment }}</li>
+                <li class="list-group-item">
+                    <b>Repo Tags</b>: 
+                    <ul class="list-group">
+                        <li v-for="repoTag in image.RepoTags" class="list-group-item">
+                            {{ repoTag }}
+                        </li>
+                    </ul>
+                </li>
+                <li class="list-group-item">
+                    <b>Repo Digests: </b>
+                    <ul class="list-group">
+                        <li v-for="repoDigest in image.RepoDigests" class="list-group-item"> 
+                            {{ repoDigest }}
+                        </li>
+                    </ul>
+                </li>
             </ul>
             <br />
             <hr />

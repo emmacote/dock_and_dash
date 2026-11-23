@@ -58,7 +58,7 @@ def get_volumes():
 
 @app.route("/images")
 def get_images():
-    string_keys = [ 'Architecture', 'Comment', 'Created', 'Id', 'Os' ]
+    string_keys = [ 'Architecture', 'Comment', 'Created', 'Id', 'Os', 'RepoTags', 'RepoDigests' ]
 
     json_list = []
     for image in client.images.list():

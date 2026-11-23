@@ -4,6 +4,8 @@ export interface Image {
     Os: string;
     Architecture: string;
     Comment: string;
+    RepoTags: string[];
+    RepoDigests: string[];
 }
 
 export interface Volume {
