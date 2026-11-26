@@ -20,16 +20,20 @@ const props = defineProps<{
                 <li class="list-group-item">  <b>Architecture</b>: {{  image.Architecture }}</li>
                 <li class="list-group-item"><b>Comment</b>: {{  image.Comment }}</li>
                 <li class="list-group-item">
-                    <b>Repo Tags</b>: 
-                    <ul class="list-group">
+                    <b><a href="#" data-bs-toggle="collapse" :data-bs-target="`#repoTag${image.Id}`">
+                        Repo Tags
+                    </a></b>: 
+                    <ul class="list-group collapse" :id="`repoTag${image.Id}`">
                         <li v-for="repoTag in image.RepoTags" class="list-group-item">
                             {{ repoTag }}
                         </li>
                     </ul>
                 </li>
                 <li class="list-group-item">
-                    <b>Repo Digests: </b>
-                    <ul class="list-group">
+                    <b><a href="" data-bs-toggle="collapse" :data-bs-target="`#repoDigest${image.Id}`">
+                        Repo Digests:
+                    </a></b>
+                    <ul class="list-group" :id="`repoDigest${image.Id}`">
                         <li v-for="repoDigest in image.RepoDigests" class="list-group-item"> 
                             {{ repoDigest }}
                         </li>
