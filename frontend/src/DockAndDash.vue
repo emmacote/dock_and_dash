@@ -17,10 +17,8 @@ const imageMounting = async function(){
     images.value = data.images;
 };
 
-console.log("Dock and Dash.vue setting up to do image mounting....");
 onMounted(imageMounting);
-console.log("image mounting done...")
-console.log(images);
+
 </script>
 
 <template>
