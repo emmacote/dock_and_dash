@@ -3,4 +3,5 @@ frontend/.vscode/
 frontend/node_modules/
 frontend/.env
 backend/.idea/
+backend/.venv/
 .env
