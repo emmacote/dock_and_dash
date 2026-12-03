@@ -1,10 +1,16 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify
 from flask_cors import CORS
 from . import client
 
 app = Flask(__name__)
 
 CORS(app)
+
+
+@app.errorhandler(404)
+def error(error):
+    return jsonify(dict(error="Not Found", message="This endpoint does not exist.")), 404
+
 
 @app.route("/activecontainers")
 def get_containers():
