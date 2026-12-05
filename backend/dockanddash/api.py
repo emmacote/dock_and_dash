@@ -1,11 +1,21 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, g
 from flask_cors import CORS
-from . import client
+import docker
 
 app = Flask(__name__)
 
 CORS(app)
 
+@app.before_request
+def setup_client():
+    client = docker.from_env()
+    g.docker_client = client
+
+@app.after_request
+def teardown_client(res):
+    if g.docker_client:
+        g.docker_client.close()
+    return res
 
 @app.errorhandler(404)
 def error(error):
@@ -23,8 +33,9 @@ def get_containers():
         'Path',            'Platform',
         'ProcessLabel',    'ResolvConfPath'
     ]
+
     json_list = []
-    for container in client.containers.list():
+    for container in g.docker_client.containers.list():
         new_ob = dict()
         for string_key in string_keys:
             new_ob[string_key] = container.attrs[string_key]
@@ -45,7 +56,7 @@ def get_inactive_containers():
         'ProcessLabel',    'ResolvConfPath'
     ]
 
-    containers = client.containers.list(filters=dict(status="exited"))
+    containers = g.docker_client.containers.list(filters=dict(status="exited"))
 
     json_list = []
     for container in containers:
@@ -58,7 +69,7 @@ def get_inactive_containers():
 
 @app.route("/volumes")
 def get_volumes():
-    volumes = [v.attrs for v in client.volumes.list()]
+    volumes = [v.attrs for v in g.docker_client.volumes.list()]
     return jsonify(dict(volumes=volumes))
 
 
@@ -67,7 +78,7 @@ def get_images():
     string_keys = [ 'Architecture', 'Comment', 'Created', 'Id', 'Os', 'RepoTags', 'RepoDigests' ]
 
     json_list = []
-    for image in client.images.list():
+    for image in g.docker_client.images.list():
         new_ob = dict()
         for string_key in string_keys:
             new_ob[string_key] = image.attrs[string_key]
@@ -78,7 +89,7 @@ def get_images():
 
 @app.route("/logs/<container_name>")
 def get_logs(container_name):
-    container = client.containers.get(container_name)
+    container = g.docker_client.containers.get(container_name)
     print(container.logs())
     container.logs().decode().split("\n")
     return jsonify(dict(logs=container.logs().decode().split("\n")))
@@ -89,7 +100,7 @@ def get_networks():
     string_keys = ['Created', 'Driver', 'Id', 'Name', 'Scope']
 
     json_list = []
-    for network in client.networks.list():
+    for network in g.docker_client.networks.list():
         new_ob = dict()
         for string_key in string_keys:
             new_ob[string_key] = network.attrs[string_key]
